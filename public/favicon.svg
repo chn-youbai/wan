@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="潮阳实验学校徽标">
+  <rect width="64" height="64" rx="14" fill="#A62E24"/>
+  <rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#E5C17B" stroke-width="2"/>
+  <path d="M14 44h36v4H14zm4-18h6v16h-6zm11-8h6v24h-6zm11 8h6v16h-6z" fill="#FAF6EE"/>
+  <path d="M12 24L32 12l20 12v3H12z" fill="#E5C17B"/>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "name": "chaoshi-3d-campus",
+  "private": true,
+  "version": "0.1.0",
+  "description": "汕头市潮阳实验学校（老校区）Blender 4.0 PBR 精细建模与 Three.js 交互漫游系统",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "build:textures": "/usr/bin/python3 blender_pipeline/generate_textures.py --verify",
+    "build:models": "/usr/bin/python3 blender_pipeline/generate_textures.py && blender --background --python blender_pipeline/build_all.py"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

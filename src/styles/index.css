@@ -1,0 +1,371 @@
+:root {
+  /* Chaoshi Architectural Palette (HSL tailored) */
+  --cs-terracotta: hsl(5, 62%, 42%);
+  --cs-terracotta-deep: hsl(5, 65%, 33%);
+  --cs-gold-warm: hsl(39, 54%, 56%);
+  --cs-ivory: hsl(38, 33%, 96%);
+  --cs-ivory-muted: hsl(36, 18%, 84%);
+  --cs-ink: hsl(216, 14%, 11%);
+  --cs-surface-glass: hsla(216, 16%, 12%, 0.76);
+  --cs-surface-elevated: hsla(216, 15%, 16%, 0.88);
+  --cs-hairline: hsla(38, 30%, 92%, 0.14);
+
+  /* Typography */
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Noto Serif SC', Georgia, serif;
+
+  /* Motion & Elevation */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --shadow-ambient: 0 16px 40px hsla(220, 25%, 6%, 0.36);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--cs-ink);
+  color: var(--cs-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#campus-viewport,
+#campus-canvas-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#campus-canvas-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* Top HUD Bar */
+.hud-topbar {
+  position: fixed;
+  top: 1.125rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.95rem 0.55rem 0.65rem;
+  background: var(--cs-surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--cs-hairline);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-ambient);
+  pointer-events: auto;
+}
+
+.brand-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.5rem;
+  background: var(--cs-terracotta);
+  color: var(--cs-ivory);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+}
+
+.brand-copy h1 {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  color: var(--cs-ivory);
+}
+
+.brand-subtitle {
+  font-size: 0.74rem;
+  color: var(--cs-ivory-muted);
+  letter-spacing: 0.02em;
+  margin-top: 0.1rem;
+}
+
+.hud-controls-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  pointer-events: auto;
+}
+
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem;
+  background: var(--cs-surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--cs-hairline);
+  border-radius: 0.65rem;
+  box-shadow: var(--shadow-ambient);
+}
+
+.seg-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--cs-ivory-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.42rem 0.78rem;
+  border-radius: 0.45rem;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--ease-out-quart),
+    color 180ms var(--ease-out-quart);
+  white-space: nowrap;
+}
+
+.seg-btn:hover {
+  color: var(--cs-ivory);
+  background: hsla(38, 30%, 95%, 0.08);
+}
+
+.seg-btn.is-active {
+  background: var(--cs-terracotta);
+  color: var(--cs-ivory);
+  font-weight: 600;
+}
+
+/* Landmark Guide Card */
+.landmark-card {
+  position: fixed;
+  top: 5.25rem;
+  right: 1.25rem;
+  z-index: 25;
+  width: min(22.5rem, calc(100vw - 2.5rem));
+  padding: 1.2rem 1.25rem;
+  background: var(--cs-surface-elevated);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--cs-hairline);
+  border-radius: 0.85rem;
+  box-shadow: var(--shadow-ambient);
+  transition:
+    opacity 220ms var(--ease-out-quart),
+    transform 220ms var(--ease-out-quart);
+}
+
+.landmark-card[hidden] {
+  display: none;
+}
+
+.landmark-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.landmark-zone-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--cs-gold-warm);
+  margin-bottom: 0.25rem;
+}
+
+.landmark-heading {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--cs-ivory);
+}
+
+.icon-close-btn {
+  appearance: none;
+  border: 1px solid var(--cs-hairline);
+  background: hsla(38, 25%, 95%, 0.06);
+  color: var(--cs-ivory-muted);
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 0.45rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.icon-close-btn:hover {
+  background: hsla(38, 25%, 95%, 0.15);
+  color: var(--cs-ivory);
+}
+
+.landmark-body {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--cs-ivory-muted);
+  margin-bottom: 0.85rem;
+}
+
+.landmark-meta-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  border-top: 1px solid var(--cs-hairline);
+  padding-top: 0.75rem;
+}
+
+.landmark-meta-list li {
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--cs-ivory);
+  padding-left: 0.85rem;
+  position: relative;
+}
+
+.landmark-meta-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--cs-gold-warm);
+}
+
+/* Bottom Landmark Fly-To Dock */
+.hud-bottom-dock {
+  position: fixed;
+  bottom: 1.15rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  max-width: calc(100vw - 2rem);
+}
+
+.dock-track {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding: 0.35rem 0.45rem;
+  background: var(--cs-surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--cs-hairline);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-ambient);
+  scrollbar-width: none;
+}
+
+.dock-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Loading Screen */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 38%, hsl(216, 15%, 16%), hsl(216, 16%, 9%));
+  transition: opacity 360ms var(--ease-out-quart);
+}
+
+.loading-screen.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-panel {
+  width: min(26rem, calc(100vw - 3rem));
+  text-align: center;
+}
+
+.loading-motto {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.22em;
+  color: var(--cs-gold-warm);
+  margin-bottom: 0.6rem;
+}
+
+.loading-heading {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cs-ivory);
+  margin-bottom: 1.25rem;
+}
+
+.loading-bar-track {
+  width: 100%;
+  height: 0.28rem;
+  background: hsla(38, 25%, 92%, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.loading-bar-fill {
+  width: 18%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cs-terracotta), var(--cs-gold-warm));
+  border-radius: 999px;
+  transition: width 240ms ease;
+}
+
+.loading-caption {
+  font-size: 0.78rem;
+  color: var(--cs-ivory-muted);
+}
+
+@media (max-width: 860px) {
+  .hud-topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hud-controls-row {
+    justify-content: space-between;
+  }
+
+  .landmark-card {
+    top: auto;
+    bottom: 4.75rem;
+    right: 1rem;
+    left: 1rem;
+    width: auto;
+  }
+}

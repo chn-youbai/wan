@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>汕头市潮阳实验学校 · 老校区 3D 校园漫游 | Chaoyang Experimental School</title>
+    <meta
+      name="description"
+      content="基于 Blender 4.0 PBR 高精度建模与 Three.js 实时光影渲染的汕头市潮阳实验学校（城北四路老校区本部）交互式 3D 数字校园沙盘与漫游系统。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <main id="campus-viewport" aria-label="潮阳实验学校三维校园视口">
+        <div id="campus-canvas-container"></div>
+      </main>
+
+      <header id="topbar" class="hud-topbar">
+        <div class="brand-lockup">
+          <span class="brand-seal" aria-hidden="true">潮实</span>
+          <div class="brand-copy">
+            <h1 id="school-title">汕头市潮阳实验学校</h1>
+            <p class="brand-subtitle">城北四路老校区（本部） · 3D 建筑漫游</p>
+          </div>
+        </div>
+
+        <div class="hud-controls-row" role="toolbar" aria-label="光影时段与游览模式控制">
+          <div id="lighting-selector" class="segmented-control" role="group" aria-label="校园光影时段">
+            <button id="btn-time-dawn" type="button" class="seg-btn" data-time="dawn">清晨晨读</button>
+            <button id="btn-time-day" type="button" class="seg-btn is-active" data-time="day">晴朗白昼</button>
+            <button id="btn-time-dusk" type="button" class="seg-btn" data-time="dusk">傍晚夕阳</button>
+            <button id="btn-time-night" type="button" class="seg-btn" data-time="night">晚自习亮灯</button>
+          </div>
+
+          <div id="mode-selector" class="segmented-control" role="group" aria-label="镜头游览模式">
+            <button id="btn-mode-orbit" type="button" class="seg-btn is-active" data-mode="orbit">沙盘鸟瞰</button>
+            <button id="btn-mode-walk" type="button" class="seg-btn" data-mode="walk">第一人称漫步</button>
+          </div>
+        </div>
+      </header>
+
+      <aside id="landmark-drawer" class="landmark-card" aria-live="polite" hidden>
+        <div class="landmark-card-header">
+          <div>
+            <p id="landmark-zone" class="landmark-zone-tag">老校区核心建筑</p>
+            <h2 id="landmark-title" class="landmark-heading">城北四路主校门</h2>
+          </div>
+          <button id="btn-close-landmark" type="button" class="icon-close-btn" aria-label="关闭导览卡片">
+            ×
+          </button>
+        </div>
+        <p id="landmark-summary" class="landmark-body"></p>
+        <ul id="landmark-highlights" class="landmark-meta-list"></ul>
+      </aside>
+
+      <nav id="quick-fly-nav" class="hud-bottom-dock" aria-label="校园地标快速飞跃">
+        <div id="fly-buttons-track" class="dock-track"></div>
+      </nav>
+
+      <div id="loading-overlay" class="loading-screen" role="status" aria-live="polite">
+        <div class="loading-panel">
+          <p class="loading-motto">育人为本 · 质量立校</p>
+          <h2 class="loading-heading">正在载入潮阳实验学校 3D 校园资产</h2>
+          <div class="loading-bar-track">
+            <div id="loading-bar-fill" class="loading-bar-fill"></div>
+          </div>
+          <p id="loading-status-text" class="loading-caption">工程底座就绪，等待载入 Blender PBR 模型...</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
