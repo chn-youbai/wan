@@ -10,7 +10,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "build:textures": "/usr/bin/python3 blender_pipeline/generate_textures.py --verify",
-    "build:models": "/usr/bin/python3 blender_pipeline/generate_textures.py && blender --background --python blender_pipeline/build_all.py"
+    "build:models": "/usr/bin/python3 blender_pipeline/generate_textures.py && blender --background --python blender_pipeline/build_all.py && /usr/bin/python3 blender_pipeline/verify_glb.py --phase phase2",
+    "verify:models": "/usr/bin/python3 blender_pipeline/verify_glb.py --phase phase2"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
