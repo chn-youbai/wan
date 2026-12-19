@@ -13,7 +13,7 @@
 
 ## 生成视频
 
-在有 FFmpeg、DejaVu Sans 的 Linux 环境运行 `python kaggle_render.py`。在 Kaggle 可将该文件用作 Python Script，开启互联网。入口会下载缺失的项目文件、Noto Sans CJK SC 和 Piper 的 zh_CN-huayan-medium 语音模型。渲染使用 Pillow 和 libx264，走 CPU。输出 respiration.mp4 和 zh.srt。仓库中的字幕对应首版，重新合成语音后时间可能稍有变化。
+在有 FFmpeg、DejaVu Sans 的 Linux 环境运行 `python kaggle_render.py`。在 Kaggle 可将该文件用作 Python Script，开启互联网。入口会下载缺失的项目文件、Noto Sans CJK SC 和 Piper 的 zh_CN-huayan-medium 语音模型。Kaggle 入口以每秒 24 帧运行，Pillow 绘图和 libx264 编码使用 CPU，若 PyTorch 可访问 CUDA，则用 GPU 计算柔光。直接运行 film.py 默认每秒 15 帧并关闭柔光。输出 respiration.mp4 和 zh.srt。仓库中的字幕对应首版，重新合成语音后时间可能稍有变化。
 
 分步调试时，在本目录运行 `python voice.py /path/to/model.onnx` 生成旁白和时间轴，再运行 `python film.py preview` 生成场景预览，或 `python film.py` 输出成片。默认使用系统 Noto Sans CJK 字体。script.txt 每行含阶段编号、标题和按竖线分隔的旁白。
 
