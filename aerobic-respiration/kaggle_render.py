@@ -29,4 +29,5 @@ fetch(
 )
 os.environ.update(FONT="/tmp/sc.otf", INDEX="0")
 run("voice.py", "/tmp/zh.onnx")
+os.environ.update(FPS="24", GLOW="1")
 run("film.py")

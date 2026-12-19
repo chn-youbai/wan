@@ -4,7 +4,7 @@ from functools import lru_cache
 import numpy as np, json, wave, subprocess, sys, re, os
 from pathlib import Path
 
-F = 15
+F = int(os.getenv("FPS", "15"))
 lines = Path("script.txt").read_text().splitlines()
 notes = """O₂   →   H₂O
 6 C   ·   12 对电子   ·   能量
@@ -317,6 +317,35 @@ def stamp(t):
     return f"00:{m:02}:{s//1000:02},{s%1000:03}"
 
 
+def pixels(frame):
+    if not os.getenv("GLOW"):
+        return frame.tobytes()
+    import torch
+    import torch.nn.functional as nn
+
+    if not torch.cuda.is_available():
+        return frame.tobytes()
+    rgb = torch.from_numpy(np.array(frame)).cuda().float().permute(2, 0, 1)[None]
+    highlights = (rgb - 140).relu()
+    small = nn.avg_pool2d(highlights, 8)
+    halo = nn.interpolate(
+        nn.avg_pool2d(small, 5, 1, 2),
+        size=(720, 1280),
+        mode="bilinear",
+        align_corners=False,
+    )
+    return (
+        (rgb + halo * 0.42)
+        .clamp(0, 255)
+        .byte()[0]
+        .permute(1, 2, 0)
+        .contiguous()
+        .cpu()
+        .numpy()
+        .tobytes()
+    )
+
+
 def run():
     global im, d
     cues = json.loads(Path("times.json").read_text())
@@ -327,7 +356,7 @@ def run():
     preview = "preview" in sys.argv
     if not preview:
         proc = subprocess.Popen(
-            "ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -s 1280x720 -r 15 -i - -i voice.wav -c:v libx264 -preset veryfast -threads 2 -crf 21 -pix_fmt yuv420p -af highpass=f=65,alimiter=limit=0.93 -c:a aac -b:a 96k -movflags +faststart respiration.mp4".split(),
+            f"ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -s 1280x720 -r {F} -i - -i voice.wav -c:v libx264 -preset veryfast -threads 2 -crf 21 -pix_fmt yuv420p -af highpass=f=65,alimiter=limit=0.93 -c:a aac -b:a 96k -movflags +faststart respiration.mp4".split(),
             stdin=subprocess.PIPE,
         )
     srt = ""
@@ -368,7 +397,7 @@ def run():
             if preview:
                 im.resize((480, 270)).save("/tmp/p%02d.png" % i)
             else:
-                proc.stdin.write(im.tobytes())
+                proc.stdin.write(pixels(im))
     if not preview:
         proc.stdin.close()
         assert proc.wait() == 0
